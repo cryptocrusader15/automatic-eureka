@@ -3,15 +3,16 @@ import Link from 'next/link'
 import Seo from '../components/Seo'
 import { formatNaira } from '../lib/formatCurrency'
 
+const flyers = [
+  { src: '/images/ccdcd.jpg', alt: 'CCDC Uniport registration flyer' },
+  { src: '/images/su1.jpg', alt: 'Saints Universe website design flyer' },
+  { src: '/images/su2.jpg', alt: 'Saints Universe digital services flyer' },
+  { src: '/images/omex.jpg', alt: 'Omega Xchange services flyer' }
+]
+
 export default function Home() {
   const [products, setProducts] = useState([])
-  const [isAdmin, setIsAdmin] = useState(false)
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setIsAdmin(window.localStorage.getItem('adminAuth') === 'true')
-    }
-  }, [])
+  const [activeFlyer, setActiveFlyer] = useState(0)
 
   useEffect(() => {
     fetch('/api/products')
@@ -25,7 +26,21 @@ export default function Home() {
       })
   }, [])
 
-  const featured = Array.isArray(products) ? products.slice(0, 6) : []
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveFlyer((current) => (current + 1) % flyers.length)
+    }, 6000)
+
+    return () => window.clearInterval(intervalId)
+  }, [])
+
+  const featured = Array.isArray(products) ? products.slice(0, 8) : []
+  const showPreviousFlyer = () => {
+    setActiveFlyer((current) => (current - 1 + flyers.length) % flyers.length)
+  }
+  const showNextFlyer = () => {
+    setActiveFlyer((current) => (current + 1) % flyers.length)
+  }
 
   return (
     <>
@@ -34,68 +49,101 @@ export default function Home() {
         className="relative min-h-screen bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url('/images/background.jpg')` }}
       >
-        <div className="absolute top-3 left-3 z-20">
-          <img src="/images/logo.png" alt="ChrisFamous Logo" className="h-16 w-auto" />
-        </div>
-        <div className="absolute top-3 right-3 z-20 flex items-center gap-3">
-          {isAdmin ? (
-            <>
-              <span className="hidden sm:inline rounded-full bg-yellow-500/15 px-3 py-2 text-xs font-semibold text-yellow-200">Admin signed in</span>
+        <div className="min-h-screen bg-black/60 pt-[5px]">
+          <div className="mx-[10px] grid grid-cols-1 gap-[5px] lg:h-[46.2vh] lg:min-h-[308px] lg:max-h-[528px] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)]">
+            <section
+              aria-label="Promotional flyers"
+              className="home-flyer-slider relative h-[46.2vh] min-h-[308px] max-h-[528px] w-full overflow-hidden rounded-lg bg-slate-950 lg:h-full lg:max-h-none lg:min-h-0"
+            >
+              {flyers.map((flyer, index) => (
+                <img
+                  key={flyer.src}
+                  src={flyer.src}
+                  alt={flyer.alt}
+                  aria-hidden={index !== activeFlyer}
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                    index === activeFlyer ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-0 bg-black/10" />
               <button
                 type="button"
-                onClick={() => {
-                  if (typeof window !== 'undefined') {
-                    window.localStorage.removeItem('adminAuth')
-                    setIsAdmin(false)
-                    window.location.href = '/'
-                  }
-                }}
-                className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20 transition"
+                onClick={showPreviousFlyer}
+                aria-label="Previous flyer"
+                className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:left-6"
               >
-                Logout
+                ‹
               </button>
-            </>
-          ) : (
-            <Link href="/login" className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20 transition">
-              Login
-            </Link>
-          )}
-        </div>
-        <div className="min-h-screen bg-black/60 flex items-center justify-center px-4 sm:px-6">
-          <div className="w-full max-w-4xl p-6 sm:p-10 text-center text-white">
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-5 text-yellow-300 tracking-tight leading-tight">
-              <span className="block">CHRISFAMOUS</span>
-              <span className="block text-2xl sm:text-3xl md:text-5xl font-semibold">Machine World</span>
-            </h1>
-            <p className="mb-8 text-sm sm:text-base md:text-lg lg:text-xl text-slate-200">We provide robust, high-performance machinery for factories, workshops, and heavy industry. Trusted by professionals worldwide.</p>
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
-              <Link href="/products" className="min-w-[120px] px-4 py-2 bg-blue-600 hover:bg-blue-700 transition rounded text-white font-semibold text-sm sm:text-base">
-                View Products
-              </Link>
-              <Link href="/contact" className="min-w-[120px] px-4 py-2 bg-slate-200 hover:bg-slate-300 transition rounded text-slate-900 font-semibold text-sm sm:text-base">
-                Request a Quote
-              </Link>
-              <Link href="/about" className="w-full md:w-auto px-4 py-2 sm:px-8 sm:py-3 bg-yellow-500 hover:bg-yellow-600 transition rounded text-slate-900 font-semibold text-sm sm:text-base text-center">
-                Learn About Us
-              </Link>
-            </div>
-            {isAdmin && (
-              <div className="mb-8 rounded-3xl border border-yellow-400/20 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-100 shadow-sm shadow-yellow-500/10">
-                You are currently logged in as admin. You can visit <Link href="/admin" className="font-semibold underline">the admin dashboard</Link> or log out from the top right.
+              <button
+                type="button"
+                onClick={showNextFlyer}
+                aria-label="Next flyer"
+                className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:right-6"
+              >
+                ›
+              </button>
+              <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+                {flyers.map((flyer, index) => (
+                  <button
+                    key={flyer.src}
+                    type="button"
+                    onClick={() => setActiveFlyer(index)}
+                    aria-label={`Show flyer ${index + 1}`}
+                    aria-current={index === activeFlyer ? 'true' : undefined}
+                    className={`h-3 w-3 rounded-full border border-white transition ${
+                      index === activeFlyer ? 'bg-white' : 'bg-black/40 hover:bg-white/70'
+                    }`}
+                  />
+                ))}
               </div>
-            )}
+            </section>
+            <aside aria-label="Promotional GIFs" className="home-gif-section grid w-full grid-cols-3 overflow-hidden rounded-lg bg-slate-950 lg:h-full lg:min-h-0 lg:grid-cols-2 lg:grid-rows-2">
+              <div className="aspect-square overflow-hidden lg:col-span-2 lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+                <img src="/images/gif1.gif" alt="Promotional animation 1" className="h-full w-full object-cover" />
+              </div>
+              <div className="aspect-square overflow-hidden lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+                <img src="/images/gif2.gif" alt="Promotional animation 2" className="h-full w-full object-cover" />
+              </div>
+              <div className="aspect-square overflow-hidden lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+                <img src="/images/gif3.gif" alt="Promotional animation 3" className="h-full w-full object-cover" />
+              </div>
+            </aside>
+          </div>
 
-            <section className="w-full bg-white/10 border border-white/20 rounded-3xl p-6 sm:p-8 text-left shadow-xl shadow-black/20 mt-8">
-              <h2 className="text-2xl sm:text-3xl font-semibold mb-6 text-center text-white">Featured Products</h2>
-              {featured.length === 0 ? (
-                <div className="rounded-3xl border border-white/10 bg-slate-950/20 p-6 text-slate-200 text-center">
-                  Loading featured products...
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                  {featured.map((p) => (
+          <div className="mx-auto w-full max-w-screen-2xl p-4 text-white sm:p-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-4 lg:items-stretch">
+              <section className="home-all-products rounded-3xl border border-white/20 bg-white/10 p-4 text-left shadow-xl shadow-black/20 sm:p-6 lg:relative lg:col-span-1 lg:overflow-hidden">
+                <h2 className="mb-4 text-center text-xl font-semibold text-amber-400 sm:text-2xl">All Products</h2>
+                {products.length === 0 ? (
+                  <div className="rounded-3xl border border-white/10 bg-slate-950/20 p-4 text-center text-slate-200">
+                    Loading products...
+                  </div>
+                ) : (
+                  <div className="home-all-products-list flex flex-col gap-3 lg:absolute lg:inset-x-6 lg:bottom-6 lg:top-20 lg:overflow-y-auto lg:pr-2">
+                    {products.map((p) => (
+                      <article key={p.id} className="home-all-products-card flex gap-3 rounded border border-white/10 bg-white/10 p-3 shadow-lg shadow-black/10 backdrop-blur-sm">
+                        <img src={p.image} alt={p.title} className="home-all-products-image h-10 w-20 shrink-0 rounded object-cover" />
+                        <div className="min-w-0">
+                          <Link href={`/products/${p.id}`} className="home-all-products-title font-semibold text-white hover:underline text-xs">{p.title}</Link>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <section className="home-featured-products w-full rounded-3xl border border-white/20 bg-white/10 p-4 text-left shadow-xl shadow-black/20 sm:p-6 lg:col-span-3 lg:p-8">
+                <h2 className="mb-6 text-center text-2xl font-semibold text-amber-400 sm:text-3xl">Featured Products</h2>
+                {featured.length === 0 ? (
+                  <div className="rounded-3xl border border-white/10 bg-slate-950/20 p-6 text-center text-slate-200">
+                    Loading featured products...
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+                    {featured.map((p) => (
                     <article key={p.id} className="bg-white/10 border border-white/10 backdrop-blur-sm p-4 rounded shadow-lg shadow-black/10">
-                      <img src={p.image} alt={p.title} className="h-40 w-full object-cover mb-3 rounded" />
+                      <img src={p.image} alt={p.title} className="home-featured-product-image h-40 w-full object-cover mb-3 rounded" />
                       <h3 className="text-sm sm:text-lg md:text-xl font-semibold text-white">{p.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-300">SKU: {p.sku}</p>
                       <p className="mt-2 text-xs sm:text-sm font-bold text-white">{formatNaira(p.price)}</p>
@@ -115,11 +163,13 @@ export default function Home() {
                         </button>
                       </div>
                     </article>
-                  ))}
-                </div>
-              )}
-            </section>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
           </div>
+
         </div>
       </main>
     </>

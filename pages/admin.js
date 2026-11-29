@@ -15,9 +15,42 @@ async function postProductAction(payload) {
   return body
 }
 
+async function deleteProductAction(id) {
+  const response = await fetch('/api/products', {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id })
+  })
+  const body = await response.json()
+  if (!response.ok || body.ok !== true) {
+    throw new Error(body.error || 'Failed to delete product')
+  }
+}
+
+async function uploadImageFile(file) {
+  const data = await new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(new Error(`Could not read ${file.name}`))
+    reader.readAsDataURL(file)
+  })
+
+  const response = await fetch('/api/upload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename: file.name, data })
+  })
+  const body = await response.json()
+  if (!response.ok || !body.ok) {
+    throw new Error(body.error || `Failed to upload ${file.name}`)
+  }
+  return body.path
+}
+
 export default function Admin() {
   const router = useRouter()
   const [products, setProducts] = useState([])
+  const [selectedProductId, setSelectedProductId] = useState('')
   const [form, setForm] = useState({ title: '', price: '', sku: '', category: '', image: '', images: '', description: '' })
   const [uploading, setUploading] = useState(false)
   const [statusMessage, setStatusMessage] = useState('')
@@ -28,9 +61,7 @@ export default function Admin() {
     if (typeof window === 'undefined') return
     if (window.localStorage.getItem('adminAuth') === 'true') {
       setAuthorized(true)
-      fetch('/api/products')
-        .then((r) => r.json())
-        .then(setProducts)
+      refresh().catch((error) => showStatus(error.message, true))
     } else {
       router.replace('/login')
     }
@@ -50,7 +81,15 @@ export default function Admin() {
   async function refresh() {
     const response = await fetch('/api/products')
     if (!response.ok) throw new Error('Failed to refresh products')
-    setProducts(await response.json())
+    const loadedProducts = await response.json()
+    setProducts(loadedProducts)
+    setSelectedProductId((currentId) => (
+      loadedProducts.some((product) => String(product.id) === currentId)
+        ? currentId
+        : loadedProducts.length
+          ? String(loadedProducts[0].id)
+          : ''
+    ))
   }
 
   function showStatus(message, isError = false) {
@@ -61,16 +100,20 @@ export default function Admin() {
 
   async function addProduct(e) {
     e.preventDefault()
-    const images = form.images
+    const additionalImages = form.images
       .split(/[,\n]+/)
       .map((item) => item.trim())
       .filter(Boolean)
+    const image = form.image || additionalImages[0] || ''
+    const images = image
+      ? [image, ...additionalImages.filter((path) => path !== image)]
+      : additionalImages
 
     const product = {
       ...form,
       price: Number(form.price),
       images: images.length ? images : undefined,
-      image: form.image || images[0] || ''
+      image
     }
 
     try {
@@ -93,21 +136,20 @@ export default function Admin() {
     URL.revokeObjectURL(url)
   }
 
-  async function replaceProducts(jsonText) {
-    let parsed
-    try {
-      parsed = JSON.parse(jsonText)
-    } catch {
-      alert('Invalid JSON')
+  async function deleteSelectedProduct() {
+    const product = products.find((item) => String(item.id) === selectedProductId)
+    if (!product) {
+      showStatus('Select a product to delete', true)
       return
     }
+    if (!window.confirm(`Delete "${product.title}"? This cannot be undone.`)) return
 
     try {
-      await postProductAction({ action: 'replace', products: parsed })
+      await deleteProductAction(selectedProductId)
       await refresh()
-      showStatus('Product list replaced')
+      showStatus(`Deleted product: ${product.title}`)
     } catch (error) {
-      showStatus(error.message || 'Failed to replace products', true)
+      showStatus(error.message || 'Failed to delete product', true)
     }
   }
 
@@ -140,37 +182,72 @@ export default function Admin() {
             <div className="mb-2">
               <label className="block mb-1">Image</label>
               <input type="text" className="w-full mb-2 border px-3 py-2" placeholder="Image path (e.g. /images/part.jpg)" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
-              <input type="file" accept="image/*" onChange={(e) => {
+              <input type="file" accept="image/*" disabled={uploading} onChange={async (e) => {
                 const file = e.target.files && e.target.files[0]
                 if (!file) return
                 setUploading(true)
-                const reader = new FileReader()
-                reader.onload = async () => {
-                  const base64 = reader.result
-                  const res = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename: file.name, data: base64 }) })
-                  const body = await res.json()
-                  if (body.ok) {
-                    setForm({ ...form, image: body.path })
-                  } else {
-                    alert('Upload failed')
-                  }
+                try {
+                  const imagePath = await uploadImageFile(file)
+                  setForm((current) => ({ ...current, image: imagePath }))
+                } catch (error) {
+                  showStatus(error.message, true)
+                } finally {
                   setUploading(false)
+                  e.target.value = ''
                 }
-                reader.readAsDataURL(file)
               }} />
               {uploading && <div className="text-sm text-gray-600">Uploading...</div>}
               {form.image && <div className="text-sm text-gray-600">Image: {form.image}</div>}
             </div>
             <div className="mb-2">
               <label className="block mb-1">Additional images</label>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={uploading}
+                className="w-full mb-2"
+                onChange={async (e) => {
+                  const files = Array.from(e.target.files || [])
+                  e.target.value = ''
+                  if (files.length === 0) return
+
+                  setUploading(true)
+                  const uploadedPaths = []
+                  const failedFiles = []
+                  for (const file of files) {
+                    try {
+                      uploadedPaths.push(await uploadImageFile(file))
+                    } catch (error) {
+                      failedFiles.push(`${file.name}: ${error.message}`)
+                    }
+                  }
+
+                  if (uploadedPaths.length > 0) {
+                    setForm((current) => {
+                      const existingImages = current.images
+                        .split(/[,\n]+/)
+                        .map((item) => item.trim())
+                        .filter(Boolean)
+                      return { ...current, images: [...existingImages, ...uploadedPaths].join('\n') }
+                    })
+                  }
+                  setUploading(false)
+                  if (failedFiles.length > 0) {
+                    showStatus(`Some images failed to upload: ${failedFiles.join('; ')}`, true)
+                  } else {
+                    showStatus(`Uploaded ${uploadedPaths.length} additional image${uploadedPaths.length === 1 ? '' : 's'}`)
+                  }
+                }}
+              />
               <textarea
                 value={form.images}
                 onChange={(e) => setForm({ ...form, images: e.target.value })}
                 className="w-full mb-2 border px-3 py-2"
-                placeholder="Enter extra image paths, one per line or comma-separated"
+                placeholder="Upload extra images above, or enter image paths one per line"
                 rows={4}
               />
-              <p className="text-sm text-gray-500">Optional: add extra detail images for the product detail page.</p>
+              <p className="text-sm text-gray-500">Optional: select multiple files to upload them to this product’s detail gallery.</p>
             </div>
 
             <textarea className="w-full mb-2 border px-3 py-2" placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
@@ -197,40 +274,33 @@ export default function Admin() {
           </ul>
 
           <div className="mt-4">
-            <h3 className="font-semibold">Replace entire product list (paste JSON)</h3>
-            <textarea id="replace-json" className="w-full h-24 border mb-2 px-3 py-2" />
-            <div className="flex gap-2 mb-4">
-              <button onClick={() => replaceProducts(document.getElementById('replace-json').value)} className="px-3 py-2 bg-red-500 text-white rounded">Replace</button>
-              <button onClick={refresh} className="px-3 py-2 bg-gray-200 rounded">Refresh</button>
+            <h3 className="font-semibold mb-2">Delete a product</h3>
+            <label htmlFor="delete-product" className="sr-only">Choose product to delete</label>
+            <select
+              id="delete-product"
+              data-test="delete-product"
+              value={selectedProductId}
+              onChange={(event) => setSelectedProductId(event.target.value)}
+              className="w-full border px-3 py-2 mb-2"
+            >
+              {products.length === 0 && <option value="">No products available</option>}
+              {products.map((product) => (
+                <option key={product.id} value={String(product.id)}>
+                  {product.title}{product.sku ? ` — ${product.sku}` : ''}
+                </option>
+              ))}
+            </select>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={deleteSelectedProduct}
+                disabled={!selectedProductId}
+                className="px-3 py-2 bg-red-600 text-white rounded disabled:opacity-50"
+              >
+                Delete selected product
+              </button>
+              <button type="button" onClick={refresh} className="px-3 py-2 bg-gray-200 rounded">Refresh</button>
             </div>
-
-            <h3 className="font-semibold">Or upload CSV</h3>
-            <input type="file" accept="text/csv" onChange={(e) => {
-              const file = e.target.files && e.target.files[0]
-              if (!file) return
-              const reader = new FileReader()
-              reader.onload = async () => {
-                try {
-                  const text = String(reader.result || '')
-                  const lines = text.split(/\r?\n/).filter(Boolean)
-                  if (lines.length < 2) { alert('CSV has no data'); return }
-                  const headers = lines[0].split(',').map(h => h.trim())
-                  const rows = lines.slice(1).map(line => {
-                    const cols = line.split(',')
-                    const obj = {}
-                    headers.forEach((h, i) => { obj[h] = cols[i] ? cols[i].trim() : '' })
-                    if (obj.price) obj.price = Number(obj.price)
-                    return obj
-                  })
-                  await postProductAction({ action: 'replace', products: rows })
-                  await refresh()
-                  showStatus(`Imported ${rows.length} products`)
-                } catch (error) {
-                  showStatus(error.message || 'Failed to import products', true)
-                }
-              }
-              reader.readAsText(file)
-            }} />
           </div>
         </section>
       </div>

@@ -1,8 +1,12 @@
 import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY) : null
 
 export default async function handler(req, res) {
+  if (!stripe) {
+    return res.status(503).json({ error: 'ONLINE PAYMENTS NOT SET YET. CONTACT SELLER VIA WHATSAPP.' })
+  }
+
   if (req.method === 'POST') {
     try {
       const { items } = req.body

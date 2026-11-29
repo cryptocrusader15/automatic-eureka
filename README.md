@@ -52,7 +52,7 @@ npm run playwright:install
 npm run test:e2e
 ```
 
-The tests cover admin CSV import, add-to-cart, and a mocked checkout flow.
+The tests cover admin product deletion, add-to-cart, and a mocked checkout flow.
 
 Deployment
 

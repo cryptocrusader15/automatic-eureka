@@ -1,4 +1,4 @@
-import { addProduct, getProducts, replaceProducts } from '../../../lib/productStore'
+import { addProduct, deleteProduct, getProducts } from '../../../lib/productStore'
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -28,25 +28,31 @@ export default async function handler(req, res) {
       return
     }
 
-    if (body.action === 'replace') {
-      if (!Array.isArray(body.products)) {
-        res.status(400).json({ ok: false, error: 'Products must be an array' })
-        return
-      }
-      try {
-        await replaceProducts(body.products)
-        res.status(200).json({ ok: true })
-      } catch (error) {
-        console.error('Failed to replace products:', error)
-        res.status(500).json({ ok: false, error: 'Failed to replace products' })
-      }
-      return
-    }
-
     res.status(400).json({ error: 'Invalid action' })
     return
   }
 
-  res.setHeader('Allow', ['GET', 'POST'])
+  if (req.method === 'DELETE') {
+    const id = req.body && req.body.id
+    if (typeof id !== 'string' || !id.trim()) {
+      res.status(400).json({ ok: false, error: 'A product id is required' })
+      return
+    }
+
+    try {
+      const deleted = await deleteProduct(id)
+      if (!deleted) {
+        res.status(404).json({ ok: false, error: 'Product not found' })
+        return
+      }
+      res.status(200).json({ ok: true })
+    } catch (error) {
+      console.error('Failed to delete product:', error)
+      res.status(500).json({ ok: false, error: 'Failed to delete product' })
+    }
+    return
+  }
+
+  res.setHeader('Allow', ['GET', 'POST', 'DELETE'])
   res.status(405).end(`Method ${req.method} Not Allowed`)
 }

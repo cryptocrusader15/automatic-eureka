@@ -1,6 +1,7 @@
 import '../styles/globals.css'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
+import { SiteFooter, SiteHeader } from '../components/SiteChrome'
 
 export default function App({ Component, pageProps }) {
   const router = useRouter()
@@ -13,7 +14,9 @@ export default function App({ Component, pageProps }) {
         <link rel="icon" type="image/png" href="/images/logo.png" />
       </Head>
       <div className={!isHome ? 'min-h-screen bg-black/50' : ''}>
+        <SiteHeader />
         <Component {...pageProps} />
+        <SiteFooter />
       </div>
     </div>
   )

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { formatNaira } from '../lib/formatCurrency'
+import WhatsAppPopup from '../components/WhatsAppPopup'
+
+const stripeNotSetMessage = 'STRIPE NOT SET. CONTACT SELLER VIA WHATSAPP.'
 
 function loadCart() {
   try {
@@ -17,6 +20,8 @@ export default function Cart() {
   const [cart, setCart] = useState({})
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(false)
+  const [checkoutError, setCheckoutError] = useState('')
+  const [whatsAppPopupOpen, setWhatsAppPopupOpen] = useState(false)
 
   useEffect(() => {
     setCart(loadCart())
@@ -38,23 +43,60 @@ export default function Cart() {
     saveCart(next)
   }
 
+  function clearCart() {
+    localStorage.removeItem('cart')
+    setCart({})
+  }
+
   async function checkout() {
     setLoading(true)
-    const lineItems = items.map((it) => ({ id: it.id, title: it.product.title, price: it.product.price, quantity: it.qty }))
-    const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: lineItems }) })
-    const body = await res.json()
-    setLoading(false)
-    if (body.url) {
-      window.location = body.url
-    } else {
-      alert('Checkout failed')
+    setCheckoutError('')
+    setWhatsAppPopupOpen(false)
+
+    try {
+      const lineItems = items.map((it) => ({ id: it.id, title: it.product.title, price: it.product.price, quantity: it.qty }))
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: lineItems })
+      })
+      const body = await res.json()
+
+      if (!res.ok) {
+        if (res.status === 503) {
+          setWhatsAppPopupOpen(true)
+          return
+        }
+        throw new Error(body.error || 'Could not start checkout. Please try again.')
+      }
+
+      if (!body.url) {
+        throw new Error('Checkout did not return a payment link. Please try again.')
+      }
+
+      window.location.assign(body.url)
+    } catch (error) {
+      console.error('Checkout failed:', error)
+      setCheckoutError(error.message || 'Could not start checkout. Please try again.')
+    } finally {
+      setLoading(false)
     }
   }
 
   return (
     <main className="min-h-screen p-8">
       <div className="max-w-4xl mx-auto bg-white p-6 rounded shadow">
-        <h1 className="text-2xl font-bold mb-4">Your Cart</h1>
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h1 className="text-2xl font-bold">Your Cart</h1>
+          <button
+            type="button"
+            onClick={clearCart}
+            disabled={items.length === 0}
+            className="rounded bg-red-600 px-4 py-2 text-sm text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Clear cart
+          </button>
+        </div>
         {items.length === 0 && <div className="mb-4">Your cart is empty. <Link href="/products" className="text-blue-600">Browse products</Link></div>}
 
         <div className="space-y-4">
@@ -77,7 +119,19 @@ export default function Cart() {
             <button onClick={checkout} disabled={items.length === 0 || loading} className="px-4 py-2 bg-green-600 text-white rounded">{loading ? 'Processing...' : 'Checkout'}</button>
           </div>
         </div>
+        {checkoutError && (
+          <p role="alert" className="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            {checkoutError}
+          </p>
+        )}
       </div>
+      {whatsAppPopupOpen && (
+        <WhatsAppPopup
+          title={stripeNotSetMessage}
+          description="Contact the seller to place your order."
+          onClose={() => setWhatsAppPopupOpen(false)}
+        />
+      )}
     </main>
   )
 }

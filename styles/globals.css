@@ -5,3 +5,121 @@
 html, body, #__next {
   height: 100%;
 }
+
+.site-header-cart-icon {
+  filter: brightness(0) saturate(100%) invert(79%) sepia(87%) saturate(641%) hue-rotate(359deg) brightness(105%) contrast(102%);
+}
+
+@media (min-width: 360px) and (max-width: 480px) {
+  .site-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 2rem;
+  }
+
+  .site-footer-grid img {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  .site-footer-grid > section:last-child > div {
+    gap: 0.375rem;
+  }
+
+  .site-header {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .site-header-logo {
+    height: 2.25rem;
+  }
+
+  .site-header-nav {
+    order: 0;
+    width: auto;
+    flex-shrink: 0;
+    gap: 0.25rem;
+  }
+
+  .site-header-nav a {
+    padding: 0.475rem 0.30rem;
+    font-size: 0.9rem;
+    line-height: 1rem;
+    white-space: nowrap;
+  }
+
+  .site-header-actions {
+    gap: 0.25rem;
+  }
+
+  .site-header-actions > a,
+  .site-header-actions > button {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.625rem;
+    line-height: 1rem;
+    white-space: nowrap;
+  }
+
+  .site-header-actions img {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  .home-flyer-slider {
+    height: 22.0915vh;
+    min-height: 147.05px;
+    max-height: 252.45px;
+  }
+
+  .home-gif-section {
+    aspect-ratio: 3.75 / 1;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .home-gif-section > div {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .home-featured-products {
+    order: 1;
+  }
+
+  .home-featured-product-image {
+    height: 5rem;
+  }
+
+  .home-all-products {
+    order: 2;
+  }
+
+  .home-all-products-list {
+    gap: 0.75rem;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .home-all-products-list > article {
+    flex: 0 0 7.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .home-all-products-image {
+    height: 6rem;
+    width: 100%;
+  }
+
+  .home-all-products-card > div {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .home-all-products-title {
+    font-size: 0.75rem;
+  }
+}
