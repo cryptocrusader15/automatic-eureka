@@ -184,14 +184,5 @@
     "sku": "SAF-07",
     "category": "Filling Machines",
     "description": "Semi-automatic liquid filling machine for efficient and accurate filling of bottles and containers."
-  },
-  {
-    "title": "uniport logo",
-    "price": 50000,
-    "sku": "UL-01",
-    "category": "picture",
-    "image": "/images/uniport_logo.png",
-    "description": "logo for websites",
-    "id": "1795616534591"
   }
 ]

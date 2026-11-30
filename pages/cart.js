@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { formatNaira } from '../lib/formatCurrency'
-import WhatsAppPopup from '../data/components/WhatsAppPopup'
+import WhatsAppPopup from '../components/WhatsAppPopup'
 
 const stripeNotSetMessage = 'STRIPE NOT SET. CONTACT SELLER VIA WHATSAPP.'
 

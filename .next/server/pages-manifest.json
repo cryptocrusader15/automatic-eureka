@@ -1,19 +1,7 @@
 {
   "/_app": "pages/_app.js",
   "/_error": "pages/_error.js",
-  "/about": "pages/about.js",
-  "/api/checkout": "pages/api/checkout.js",
-  "/admin": "pages/admin.js",
-  "/cart": "pages/cart.js",
-  "/api/uploads/[filename]": "pages/api/uploads/[filename].js",
-  "/api/products": "pages/api/products.js",
-  "/checkout-success": "pages/checkout-success.js",
-  "/products/[id]": "pages/products/[id].js",
-  "/products": "pages/products.js",
-  "/contact": "pages/contact.js",
-  "/api/upload": "pages/api/upload.js",
-  "/login": "pages/login.js",
-  "/": "pages/index.js",
   "/_document": "pages/_document.js",
-  "/sitemap.xml": "pages/sitemap.xml.js"
+  "/": "pages/index.js",
+  "/api/products": "pages/api/products.js"
 }
