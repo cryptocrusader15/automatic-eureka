@@ -96,7 +96,7 @@ export function SiteFooter() {
           <section>
             <h2 className="mb-3 text-lg font-semibold text-amber-400">Contact</h2>
             <p className="mb-3 text-sm leading-6 text-slate-300">
-              Have a question or need a quote? Get in touch with our team.
+              Have a question? Get in touch with our team.
             </p>
             <button
               type="button"

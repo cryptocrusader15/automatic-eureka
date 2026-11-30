@@ -4,10 +4,60 @@ import Seo from '../components/Seo'
 import { formatNaira } from '../lib/formatCurrency'
 
 const flyers = [
-  { src: '/images/ccdcd.jpg', alt: 'CCDC Uniport registration flyer' },
-  { src: '/images/su1.jpg', alt: 'Saints Universe website design flyer' },
-  { src: '/images/su2.jpg', alt: 'Saints Universe digital services flyer' },
-  { src: '/images/omex.jpg', alt: 'Omega Xchange services flyer' }
+  {
+    category: 'Industrial Packaging',
+    title: 'Nylon Cutting Machine',
+    description: 'Built for fast, clean, and reliable cutting and sealing of nylon bags and packaging rolls.',
+    features: ['Precision Cutting', 'Heavy-Duty Rollers', 'High Output'],
+    action: 'Request a Quote',
+    image: '/images/ncmi.jpg',
+    imageAlt: 'Nylon Cutting Machine'
+  },
+  {
+    category: 'Liquid & Paste Filling',
+    title: 'Double Head Piston Liquid Filling Machine',
+    description: 'Twin-nozzle pneumatic piston filler engineered for fast, accurate, and drip-free liquid filling.',
+    features: ['Dual Filling Heads', 'Stainless Steel Hopper', 'Adjustable Volume'],
+    action: 'Order Now',
+    image: '/images/dhplfmi.webp',
+    imageAlt: 'Double Head Piston Liquid Filling Machine'
+  },
+  {
+    category: 'Automated Packaging',
+    title: 'Powder Packaging Machine',
+    description: 'Automatic form, fill, and seal powder packing for spices, flour, milk powder, and detergents.',
+    features: ['Digital Control Panel', 'Accurate Dosing', 'Stainless Steel Body'],
+    action: 'Get Pricing',
+    image: '/images/ppmi.jpg',
+    imageAlt: 'Powder Packaging Machine'
+  },
+  {
+    category: 'Waste & Recycling',
+    title: '40-Ton Baling Machine',
+    description: 'Heavy-duty hydraulic compactor for compressing nylon, plastics, cartons, and scrap into tight bales.',
+    features: ['40-Ton Force', 'Twin Hydraulic Cylinders', 'Heavy Steel Frame'],
+    action: 'Inquire Today',
+    image: '/images/40tbmi.jpg',
+    imageAlt: '40-Ton Baling Machine'
+  },
+  {
+    category: 'Inline Batch Coding',
+    title: 'Automatic Laser Coding Machine',
+    description: 'Permanent, ink-free laser marking for expiry dates, batch numbers, and barcodes on moving lines.',
+    features: ['Conveyor Included', 'Zero Ink Needed', 'Built-In Monitor'],
+    action: 'Book a Demo',
+    image: '/images/alcmi.jpg',
+    imageAlt: 'Automatic Laser Coding Machine'
+  },
+  {
+    category: 'Portable Coding',
+    title: 'Handheld Mini Printer',
+    description: 'Compact touchscreen inkjet printer for printing dates, QR codes, and text on cartons, bottles, and bags.',
+    features: ['Touchscreen Display', 'Portable & Cordless', 'Multi-Surface Ink'],
+    action: 'Shop Now',
+    image: '/images/hhpi.jpg',
+    imageAlt: 'Handheld Mini Printer'
+  }
 ]
 
 export default function Home() {
@@ -56,17 +106,32 @@ export default function Home() {
               className="home-flyer-slider relative h-[46.2vh] min-h-[308px] max-h-[528px] w-full overflow-hidden rounded-lg bg-slate-950 lg:h-full lg:max-h-none lg:min-h-0"
             >
               {flyers.map((flyer, index) => (
-                <img
-                  key={flyer.src}
-                  src={flyer.src}
-                  alt={flyer.alt}
+                <article
+                  key={flyer.title}
                   aria-hidden={index !== activeFlyer}
-                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                  className={`home-flyer-slide transition-opacity duration-700 ${
                     index === activeFlyer ? 'opacity-100' : 'pointer-events-none opacity-0'
                   }`}
-                />
+                >
+                  <div className="home-flyer-slide-content">
+                    <span className="home-flyer-tag">{flyer.category}</span>
+                    <h2>{flyer.title}</h2>
+                    <p>{flyer.description}</p>
+                    <div className="home-flyer-features">
+                      {flyer.features.map((feature) => <span key={feature}>{feature}</span>)}
+                    </div>
+                    <div className="home-flyer-cta-row">
+                      <Link href="/contact" tabIndex={index === activeFlyer ? 0 : -1} className="home-flyer-cta">
+                        {flyer.action}
+                      </Link>
+                      <span className="home-flyer-contact-note">Contact us for details</span>
+                    </div>
+                  </div>
+                  <div className="home-flyer-slide-image">
+                    <img src={flyer.image} alt={flyer.imageAlt} />
+                  </div>
+                </article>
               ))}
-              <div className="absolute inset-0 bg-black/10" />
               <button
                 type="button"
                 onClick={showPreviousFlyer}
@@ -86,7 +151,7 @@ export default function Home() {
               <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
                 {flyers.map((flyer, index) => (
                   <button
-                    key={flyer.src}
+                    key={flyer.title}
                     type="button"
                     onClick={() => setActiveFlyer(index)}
                     aria-label={`Show flyer ${index + 1}`}
@@ -140,14 +205,14 @@ export default function Home() {
                     Loading featured products...
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+                  <div className="home-featured-products-list grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
                     {featured.map((p) => (
-                    <article key={p.id} className="bg-white/10 border border-white/10 backdrop-blur-sm p-4 rounded shadow-lg shadow-black/10">
+                    <article key={p.id} className="home-featured-product-card bg-white/10 border border-white/10 backdrop-blur-sm p-4 rounded shadow-lg shadow-black/10">
                       <img src={p.image} alt={p.title} className="home-featured-product-image h-40 w-full object-cover mb-3 rounded" />
-                      <h3 className="text-sm sm:text-lg md:text-xl font-semibold text-white">{p.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-300">SKU: {p.sku}</p>
-                      <p className="mt-2 text-xs sm:text-sm font-bold text-white">{formatNaira(p.price)}</p>
-                      <div className="flex items-center justify-between mt-3 gap-2">
+                      <h3 className="home-featured-product-title text-sm sm:text-lg md:text-xl font-semibold text-white">{p.title}</h3>
+                      <p className="home-featured-product-sku text-xs sm:text-sm text-slate-300">SKU: {p.sku}</p>
+                      <p className="home-featured-product-price mt-2 text-xs sm:text-sm font-bold text-white">{formatNaira(p.price)}</p>
+                      <div className="home-featured-product-actions flex items-center justify-between mt-3 gap-2">
                         <Link href={`/products/${p.id}`} className="text-xs sm:text-sm text-blue-400 hover:underline">View details</Link>
                         <button
                           data-test="add-to-cart"

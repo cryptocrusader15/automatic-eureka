@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Machines Slider</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1400px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      background: #0f172a;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.55s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      height: 460px; /* Rectangular horizontal flyer proportion */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 60px;
+      background: linear-gradient(120deg, #0f172a 0%, #1e293b 58%, #f8fafc 58%, #ffffff 100%);
+      gap: 40px;
+    }
+    .slide-content {
+      width: 52%;
+      color: #ffffff;
+    }
+    .tag {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .slide-content h2 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .slide-content p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      max-width: 520px;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .features span {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #f1f5f9;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .contact-note {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .slide-image {
+      width: 42%;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .slide-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .prev { left: 14px; }
+    .next { right: 14px; }
+    .dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148,163,184,0.6);
+      cursor: pointer;
+    }
+    .dot.active { background: #f59e0b; width: 24px; border-radius: 5px; }
+
+    @media (max-width: 900px) {
+      .slide {
+        flex-direction: column;
+        height: auto;
+        padding: 30px 24px;
+        background: #0f172a;
+      }
+      .slide-content, .slide-image { width: 100%; }
+      .slide-image { height: 260px; }
+      .slide-content h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider-wrapper">
+  <div class="slides" id="slides">
+
+    <!-- Slide 1 -->
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Industrial Packaging</span>
+        <h2>Nylon Cutting Machine</h2>
+        <p>Built for fast, clean, and reliable cutting and sealing of nylon bags and packaging rolls.</p>
+        <div class="features">
+          <span>Precision Cutting</span>
+          <span>Heavy-Duty Rollers</span>
+          <span>High Output</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Request a Quote</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/ncmi.jpg" alt="Nylon Cutting Machine" />
+      </div>
+    </div>
+
+    <!-- Slide 2 --> 
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Liquid & Paste Filling</span>
+        <h2>Double Head Piston Liquid Filling Machine</h2>
+        <p>Twin-nozzle pneumatic piston filler engineered for fast, accurate, and drip-free liquid filling.</p>
+        <div class="features">
+          <span>Dual Filling Heads</span>
+          <span>Stainless Steel Hopper</span>
+          <span>Adjustable Volume</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Order Now</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/dhplfmi.webp" alt="Double Head Piston Liquid Filling Machine" />
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Automated Packaging</span>
+        <h2>Powder Packaging Machine</h2>
+        <p>Automatic form, fill, and seal powder packing for spices, flour, milk powder, and detergents.</p>
+        <div class="features">
+          <span>Digital Control Panel</span>
+          <span>Accurate Dosing</span>
+          <span>Stainless Steel Body</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Get Pricing</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/ppmi.jpg" alt="Powder Packaging Machine" />
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Waste & Recycling</span>
+        <h2>40-Ton Baling Machine</h2>
+        <p>Heavy-duty hydraulic compactor for compressing nylon, plastics, cartons, and scrap into tight bales.</p>
+        <div class="features">
+          <span>40-Ton Force</span>
+          <span>Twin Hydraulic Cylinders</span>
+          <span>Heavy Steel Frame</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Inquire Today</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/40tbmi.jpg" alt="40-Ton Baling Machine" />
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Inline Batch Coding</span>
+        <h2>Automatic Laser Coding Machine</h2>
+        <p>Permanent, ink-free laser marking for expiry dates, batch numbers, and barcodes on moving lines.</p>
+        <div class="features">
+          <span>Conveyor Included</span>
+          <span>Zero Ink Needed</span>
+          <span>Built-In Monitor</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Book a Demo</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/alcmi.jpg" alt="Automatic Laser Coding Machine" />
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Portable Coding</span>
+        <h2>Handheld Mini Printer</h2>
+        <p>Compact touchscreen inkjet printer for printing dates, QR codes, and text on cartons, bottles, and bags.</p>
+        <div class="features">
+          <span>Touchscreen Display</span>
+          <span>Portable & Cordless</span>
+          <span>Multi-Surface Ink</span>
+        </div>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Shop Now</a>
+          <span class="contact-note">Call/WhatsApp: [Your Phone]</span>
+        </div>
+      </div>
+      <div class="slide-image">
+        <img src="public/images/hmni.jpg" alt="Handheld Mini Printer" />
+      </div>
+    </div>
+
+  </div>
+
+  <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+  <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+  let index = 0;
+  const slides = document.getElementById('slides');
+  const total = slides.children.length;
+  const dotsContainer = document.getElementById('dots');
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateSlider() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+    [...dotsContainer.children].forEach((d, i) => {
+      d.className = 'dot' + (i === index ? ' active' : '');
+    });
+  }
+
+  function moveSlide(step) {
+    index = (index + step + total) % total;
+    updateSlider();
+  }
+
+  function goToSlide(i) {
+    index = i;
+    updateSlider();
+  }
+
+  setInterval(() => moveSlide(1), 5000);
+</script>
+
+</body>
+</html>
