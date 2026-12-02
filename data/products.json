@@ -11,7 +11,8 @@
     ],
     "sku": "MPR-01",
     "category": "Printers",
-    "description": "Compact hand-held printer for on-demand marking and labeling in tight spaces."
+    "description": "Compact hand-held printer for on-demand marking and labeling in tight spaces.",
+    "featured": true
   },
   {
     "id": "2",
@@ -24,7 +25,8 @@
     ],
     "sku": "LCM-02",
     "category": "Coding Machines",
-    "description": "Fully automatic laser coder for high-speed date, batch, and serial number marking."
+    "description": "Fully automatic laser coder for high-speed date, batch, and serial number marking.",
+    "featured": true
   },
   {
     "id": "3",
@@ -39,7 +41,8 @@
     ],
     "sku": "BM-40T",
     "category": "Bailing Machines",
-    "description": "Robust 40-ton baling press designed for waste and recycling compression."
+    "description": "Robust 40-ton baling press designed for waste and recycling compression.",
+    "featured": true
   },
   {
     "id": "4",
@@ -53,7 +56,8 @@
     ],
     "sku": "PPM-04",
     "category": "Packaging Machines",
-    "description": "Precision powder packaging machine for sachets, pouches, and bags."
+    "description": "Precision powder packaging machine for sachets, pouches, and bags.",
+    "featured": true
   },
   {
     "id": "5",
@@ -67,7 +71,8 @@
     ],
     "sku": "DPLF-05",
     "category": "Filling Machines",
-    "description": "High-accuracy double-head piston filler built for liquid products and chemicals."
+    "description": "High-accuracy double-head piston filler built for liquid products and chemicals.",
+    "featured": true
   },
   {
     "id": "6",
@@ -81,7 +86,8 @@
     ],
     "sku": "NCM-06",
     "category": "Cutting Machines",
-    "description": "Nylon cutting machine engineered for clean, consistent trimming and shaping."
+    "description": "Nylon cutting machine engineered for clean, consistent trimming and shaping.",
+    "featured": true
   },
   {
     "id": "7",
@@ -93,7 +99,8 @@
     ],
     "sku": "GM-07",
     "category": "Grinding Machines",
-    "description": "Precision grinding machine for surface finishing and material removal."
+    "description": "Precision grinding machine for surface finishing and material removal.",
+    "featured": true
   },
   {
     "id": "8",
@@ -105,7 +112,8 @@
     ],
     "sku": "SWM-08",
     "category": "Wrapping Machines",
-    "description": "Efficient shrink wrapping machine for secure product packaging."
+    "description": "Efficient shrink wrapping machine for secure product packaging.",
+    "featured": true
   },
   {
     "id": "9",
@@ -117,7 +125,8 @@
     ],
     "sku": "BSM-07",
     "category": "Sealing Machines",
-    "description": "Efficient band sealing machine for sealing of nylon and plastic bags."
+    "description": "Efficient band sealing machine for sealing of nylon and plastic bags.",
+    "featured": false
   },
   {
     "id": "10",
@@ -129,7 +138,8 @@
     ],
     "sku": "PWF-09",
     "category": "Filling Machines",
-    "description": "High-precision pure water filling machine for production and packaging of sachet water."
+    "description": "High-precision pure water filling machine for production and packaging of sachet water.",
+    "featured": false
   },
   {
     "id": "11",
@@ -138,7 +148,8 @@
     "image": "/images/stainless-tanks.jpg",
     "sku": "ST-10",
     "category": "Treatment Equipment",
-    "description": "Durable stainless steel treatment tanks for treatment of water."
+    "description": "Durable stainless steel treatment tanks for treatment of water.",
+    "featured": false
   },
   {
     "id": "12",
@@ -147,7 +158,8 @@
     "image": "/images/mixing-machine.jpg",
     "sku": "MM-07",
     "category": "Mixing Equipment",
-    "description": "High-efficiency mixing machine for uniform blending of powdered substances."
+    "description": "High-efficiency mixing machine for uniform blending of powdered substances.",
+    "featured": false
   },
   {
     "id": "13",
@@ -156,7 +168,8 @@
     "image": "/images/labeling-machine.jpg",
     "sku": "LM-07",
     "category": "Labeling Equipment",
-    "description": "High-efficiency labeling machine for accurate and consistent product labeling."
+    "description": "High-efficiency labeling machine for accurate and consistent product labeling.",
+    "featured": false
   },
   {
     "id": "14",
@@ -165,7 +178,8 @@
     "image": "/images/extruder-machine.jpg",
     "sku": "EM-07",
     "category": "Extrusion Equipment",
-    "description": "High-efficiency extruder machine for plastic and rubber production."
+    "description": "High-efficiency extruder machine for plastic and rubber production.",
+    "featured": false
   },
   {
     "id": "15",
@@ -174,7 +188,8 @@
     "image": "/images/water-heater-tanks.jpg",
     "sku": "WHT-07",
     "category": "Heating Equipment",
-    "description": "Durable industrial water heater tanks for efficient water heating and storage."
+    "description": "Durable industrial water heater tanks for efficient water heating and storage.",
+    "featured": false
   },
   {
     "id": "16",
@@ -183,6 +198,7 @@
     "image": "/images/semi-auto-filler.jpg",
     "sku": "SAF-07",
     "category": "Filling Machines",
-    "description": "Semi-automatic liquid filling machine for efficient and accurate filling of bottles and containers."
+    "description": "Semi-automatic liquid filling machine for efficient and accurate filling of bottles and containers.",
+    "featured": false
   }
 ]

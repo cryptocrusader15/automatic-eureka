@@ -27,13 +27,13 @@ export default function Products() {
       <div className="max-w-6xl mx-auto">
         <div className="relative mb-6">
           <Link href="/" className="absolute left-0 top-0 text-sm text-slate-300 hover:underline">← Back to home</Link>
-          <Link href="/cart" className="absolute right-0 top-0 rounded-full bg-black/80 px-3 py-2 text-sm text-white hover:bg-black transition">View cart</Link>
+          <Link href="/cart" className="absolute right-0 top-0 rounded-full bg-black/80 px-3 py-2 text-sm text-amber-200 hover:bg-black transition">View cart</Link>
           <h1 className="text-3xl font-bold uppercase text-center">Products</h1>
         </div>
 
         <div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products..." className="w-full border rounded px-3 py-2 flex-1" />
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full sm:w-auto border rounded px-3 py-2">
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products..." className="w-full rounded border-2 border-amber-400/50 px-3 py-2 flex-1" />
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded border-2 border-amber-400/50 px-3 py-2 sm:w-auto">
             {categories.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
@@ -42,7 +42,7 @@ export default function Products() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {filtered.map((p) => (
-            <article key={p.id} className="bg-white/10 border border-white/10 backdrop-blur-sm p-4 rounded shadow-lg shadow-black/10">
+            <article key={p.id} className="bg-white/10 border border-amber-400/50 backdrop-blur-sm p-4 rounded shadow-lg shadow-black/10">
               <img src={p.image} alt={p.title} className="h-40 w-full object-cover mb-3 rounded" />
               <h2 className="text-sm sm:text-lg md:text-xl font-semibold text-white">{p.title}</h2>
               <p className="text-xs sm:text-sm text-slate-300">SKU: {p.sku}</p>

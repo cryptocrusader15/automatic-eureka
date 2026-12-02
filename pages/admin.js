@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import { formatNaira } from '../lib/formatCurrency'
 
+const MAX_FEATURED_PRODUCTS = 8
+
 async function postProductAction(payload) {
   const response = await fetch('/api/products', {
     method: 'POST',
@@ -51,6 +53,9 @@ export default function Admin() {
   const router = useRouter()
   const [products, setProducts] = useState([])
   const [selectedProductId, setSelectedProductId] = useState('')
+  const [featuredProductIds, setFeaturedProductIds] = useState([])
+  const [savingFeatured, setSavingFeatured] = useState(false)
+  const [featuredStatus, setFeaturedStatus] = useState({ message: '', error: false })
   const [form, setForm] = useState({ title: '', price: '', sku: '', category: '', image: '', images: '', description: '' })
   const [uploading, setUploading] = useState(false)
   const [statusMessage, setStatusMessage] = useState('')
@@ -83,6 +88,13 @@ export default function Admin() {
     if (!response.ok) throw new Error('Failed to refresh products')
     const loadedProducts = await response.json()
     setProducts(loadedProducts)
+    const hasSavedFeaturedSelection = loadedProducts.some((product) => typeof product.featured === 'boolean')
+    setFeaturedProductIds(
+      (hasSavedFeaturedSelection
+        ? loadedProducts.filter((product) => product.featured).slice(0, MAX_FEATURED_PRODUCTS)
+        : loadedProducts.slice(0, MAX_FEATURED_PRODUCTS)
+      ).map((product) => String(product.id))
+    )
     setSelectedProductId((currentId) => (
       loadedProducts.some((product) => String(product.id) === currentId)
         ? currentId
@@ -96,6 +108,33 @@ export default function Admin() {
     setStatusMessage(message)
     setStatusError(isError)
     setTimeout(() => setStatusMessage(''), 4000)
+  }
+
+  function showFeaturedStatus(message, isError = false) {
+    setFeaturedStatus({ message, error: isError })
+    setTimeout(() => setFeaturedStatus({ message: '', error: false }), 4000)
+  }
+
+  async function saveFeaturedSelection() {
+    setSavingFeatured(true)
+    try {
+      const response = await fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'setFeatured', productIds: featuredProductIds })
+      })
+      const body = await response.json()
+      if (!response.ok || body.ok !== true) {
+        throw new Error(body.error || 'Failed to save featured products')
+      }
+
+      await refresh()
+      showFeaturedStatus('Featured products saved')
+    } catch (error) {
+      showFeaturedStatus(error.message || 'Failed to save featured products', true)
+    } finally {
+      setSavingFeatured(false)
+    }
   }
 
   async function addProduct(e) {
@@ -304,6 +343,60 @@ export default function Admin() {
           </div>
         </section>
       </div>
+      <section className="max-w-5xl mx-auto mt-6 rounded bg-white p-6 shadow">
+        <h2 className="mb-2 text-xl font-bold">Featured Products</h2>
+        <p className="mb-4 text-sm text-gray-600">
+          Select up to {MAX_FEATURED_PRODUCTS} products to show on the homepage. If you have not saved a selection yet, the current first {MAX_FEATURED_PRODUCTS} products are preselected.
+        </p>
+        {featuredStatus.message && (
+          <div role="status" className={`mb-4 rounded p-3 ${featuredStatus.error ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}>
+            {featuredStatus.message}
+          </div>
+        )}
+        {products.length === 0 ? (
+          <p className="text-sm text-gray-600">Add products before choosing featured items.</p>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {products.map((product) => {
+                const id = String(product.id)
+                const isFeatured = featuredProductIds.includes(id)
+                return (
+                  <label key={id} className="flex items-center gap-3 rounded border p-3">
+                    <input
+                      type="checkbox"
+                      checked={isFeatured}
+                      disabled={!isFeatured && featuredProductIds.length >= MAX_FEATURED_PRODUCTS}
+                      onChange={(event) => {
+                        setFeaturedProductIds((currentIds) => (
+                          event.target.checked
+                            ? [...currentIds, id]
+                            : currentIds.filter((currentId) => currentId !== id)
+                        ))
+                      }}
+                    />
+                    <span>
+                      <span className="block font-semibold">{product.title}</span>
+                      {product.sku && <span className="block text-sm text-gray-600">{product.sku}</span>}
+                    </span>
+                  </label>
+                )
+              })}
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={saveFeaturedSelection}
+                disabled={savingFeatured}
+                className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+              >
+                {savingFeatured ? 'Saving...' : 'Save featured products'}
+              </button>
+              <span className="text-sm text-gray-600">{featuredProductIds.length} of {MAX_FEATURED_PRODUCTS} selected</span>
+            </div>
+          </>
+        )}
+      </section>
     </main>
   )
 }

@@ -20,9 +20,9 @@ export function SiteHeader() {
   }, [router.asPath])
 
   return (
-    <header className="site-header relative z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-slate-950/90 px-4 py-3 text-white shadow-lg sm:px-6 lg:px-10">
+    <header className="site-header relative z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-amber-400/50 bg-black px-4 py-3 text-white shadow-lg sm:px-6 lg:px-10">
       <Link href="/" aria-label="ChrisFamous Machine World home" className="shrink-0">
-        <img src="/images/logo.png" alt="ChrisFamous Logo" className="site-header-logo h-11 w-auto sm:h-12" />
+        <img src="/images/logo.png" alt="ChrisFamous Logo" className="site-header-logo h-[3.3rem] w-auto sm:h-[3.6rem]" />
       </Link>
       <nav aria-label="Main navigation" className="site-header-nav order-3 flex w-full items-center justify-center gap-1 sm:order-none sm:w-auto sm:gap-2 lg:gap-4">
         <Link href="/products" className="rounded px-2 py-2 text-xs font-semibold text-amber-400 transition hover:bg-white/10 sm:px-3 sm:text-sm">
@@ -74,7 +74,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="bg-slate-950/90 px-4 py-8 text-slate-200 sm:px-6 lg:px-10">
+      <footer className="site-footer border-t border-amber-400/50 bg-white/10 px-4 py-8 text-slate-200 sm:px-6 lg:px-10">
         <div className="site-footer-grid mx-auto grid max-w-screen-xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <section>
             <h2 className="mb-3 text-lg font-semibold text-amber-400">ChrisFamous Machine World</h2>
@@ -120,14 +120,14 @@ export function SiteFooter() {
                   title={social.name}
                   className="rounded-full transition hover:opacity-75"
                 >
-                  <img src={social.image} alt="" className="h-7 w-7 object-contain" />
+                  <img src={social.image} alt="" className="site-footer-social-icon h-7 w-7 object-contain" />
                 </a>
               ))}
             </div>
           </section>
         </div>
 
-        <p className="mx-auto mt-8 max-w-screen-xl border-t border-white/10 pt-4 text-center text-xs text-slate-400">
+        <p className="mx-auto mt-8 max-w-screen-xl border-t border-amber-400/25 pt-4 text-center text-xs text-slate-400">
           &copy; {new Date().getFullYear()} ChrisFamous Machine World. All rights reserved.
         </p>
       </footer>

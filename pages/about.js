@@ -6,7 +6,7 @@ export default function About() {
     <>
       <Seo title="About Us" description="About our machinery company — experience, service, and quality." url={`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/about`} />
       <main className="min-h-screen p-8">
-        <div className="max-w-4xl mx-auto bg-white/10 border border-white/20 rounded-3xl p-8 shadow-xl shadow-black/20 text-slate-100">
+        <div className="max-w-4xl mx-auto bg-white/10 border border-amber-400 rounded-3xl p-8 shadow-xl shadow-black/20 text-slate-100">
           <div className="mb-4">
             <Link href="/" className="text-sm text-slate-300 hover:underline">← Back to home</Link>
           </div>
@@ -19,7 +19,7 @@ export default function About() {
             <li>Maintenance contracts and spare parts</li>
           </ul>
 
-          <section className="mt-8 bg-white/10 border border-white/20 rounded-3xl p-8 shadow-xl shadow-black/20">
+          <section className="mt-8 bg-white/10 border border-amber-400 rounded-3xl p-8 shadow-xl shadow-black/20">
             <h2 className="text-3xl font-semibold mb-4">Why choose us</h2>
             <ul className="list-disc pl-5 text-slate-100 space-y-3">
               <li>Durable, tested machinery with warranty options.</li>

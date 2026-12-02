@@ -1,4 +1,10 @@
-import { addProduct, deleteProduct, getProducts } from '../../../lib/productStore'
+import {
+  addProduct,
+  deleteProduct,
+  getProducts,
+  MAX_FEATURED_PRODUCTS,
+  setFeaturedProducts
+} from '../../../lib/productStore'
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -24,6 +30,33 @@ export default async function handler(req, res) {
       } catch (error) {
         console.error('Failed to add product:', error)
         res.status(500).json({ ok: false, error: 'Failed to add product' })
+      }
+      return
+    }
+
+    if (body.action === 'setFeatured') {
+      if (!Array.isArray(body.productIds) || body.productIds.length > MAX_FEATURED_PRODUCTS) {
+        res.status(400).json({
+          ok: false,
+          error: `Select no more than ${MAX_FEATURED_PRODUCTS} featured products`
+        })
+        return
+      }
+      if (body.productIds.some((id) => typeof id !== 'string' || !id.trim())) {
+        res.status(400).json({ ok: false, error: 'Featured product IDs must be non-empty strings' })
+        return
+      }
+
+      try {
+        await setFeaturedProducts(body.productIds)
+        res.status(200).json({ ok: true })
+      } catch (error) {
+        if (error.code === 'INVALID_FEATURED_SELECTION') {
+          res.status(400).json({ ok: false, error: error.message })
+          return
+        }
+        console.error('Failed to update featured products:', error)
+        res.status(500).json({ ok: false, error: 'Failed to update featured products' })
       }
       return
     }
