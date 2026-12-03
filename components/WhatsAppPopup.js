@@ -1,8 +1,12 @@
 const sellerWhatsAppUrl = 'https://wa.me/2349066049119'
 
-export default function WhatsAppPopup({ title, description, onClose }) {
+export default function WhatsAppPopup({ title, description, message, onClose }) {
+  const whatsappUrl = message
+    ? `${sellerWhatsAppUrl}?text=${encodeURIComponent(message)}`
+    : sellerWhatsAppUrl
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="site-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <section
         role="dialog"
         aria-modal="true"
@@ -22,7 +26,7 @@ export default function WhatsAppPopup({ title, description, onClose }) {
         </h2>
         <p className="mb-4 text-sm text-slate-600">{description}</p>
         <a
-          href={sellerWhatsAppUrl}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open seller chat on WhatsApp"

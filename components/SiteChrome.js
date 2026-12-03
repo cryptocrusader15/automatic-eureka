@@ -20,7 +20,7 @@ export function SiteHeader() {
   }, [router.asPath])
 
   return (
-    <header className="site-header relative z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-amber-400/50 bg-black px-4 py-3 text-white shadow-lg sm:px-6 lg:px-10">
+    <header className="site-header site-chrome-surface relative z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-amber-400/50 px-4 py-3 text-white shadow-lg sm:px-6 lg:px-10">
       <Link href="/" aria-label="ChrisFamous Machine World home" className="shrink-0">
         <img src="/images/logo.png" alt="ChrisFamous Logo" className="site-header-logo h-[3.3rem] w-auto sm:h-[3.6rem]" />
       </Link>
@@ -74,7 +74,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="site-footer border-t border-amber-400/50 bg-white/10 px-4 py-8 text-slate-200 sm:px-6 lg:px-10">
+      <footer className="site-footer border-t border-amber-400/50 px-4 py-8 text-slate-200 sm:px-6 lg:px-10">
         <div className="site-footer-grid mx-auto grid max-w-screen-xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <section>
             <h2 className="mb-3 text-lg font-semibold text-amber-400">ChrisFamous Machine World</h2>

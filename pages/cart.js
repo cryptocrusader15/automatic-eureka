@@ -34,6 +34,18 @@ export default function Cart() {
   })
 
   const subtotal = items.reduce((s, it) => s + (it.product.price || 0) * it.qty, 0)
+  const whatsappOrderMessage = [
+    'Hello, I would like to place an order:',
+    '',
+    ...items.map((item) => [
+      `- ${item.product.title}${item.product.sku ? ` (SKU: ${item.product.sku})` : ''}`,
+      `  Quantity: ${item.qty}`,
+      `  Unit price: ${formatNaira(item.product.price || 0)}`,
+      `  Line total: ${formatNaira((item.product.price || 0) * item.qty)}`
+    ].join('\n')),
+    '',
+    `Subtotal: ${formatNaira(subtotal)}`
+  ].join('\n')
 
   function updateQty(id, qty) {
     const next = { ...cart }
@@ -88,14 +100,22 @@ export default function Cart() {
       <div className="max-w-4xl mx-auto bg-white p-6 rounded shadow">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h1 className="text-2xl font-bold">Your Cart</h1>
-          <button
-            type="button"
-            onClick={clearCart}
-            disabled={items.length === 0}
-            className="rounded bg-red-600 px-4 py-2 text-sm text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Clear cart
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="rounded bg-slate-700 px-4 py-2 text-sm text-white transition hover:bg-slate-800"
+            >
+              Home
+            </Link>
+            <button
+              type="button"
+              onClick={clearCart}
+              disabled={items.length === 0}
+              className="rounded bg-red-600 px-4 py-2 text-sm text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Clear cart
+            </button>
+          </div>
         </div>
         {items.length === 0 && <div className="mb-4">Your cart is empty. <Link href="/products" className="text-blue-600">Browse products</Link></div>}
 
@@ -104,6 +124,7 @@ export default function Cart() {
             <div key={it.id} className="flex items-center justify-between border rounded p-3">
               <div>
                 <div className="font-semibold">{it.product.title}</div>
+                {it.product.sku && <div className="text-sm text-gray-600">SKU: {it.product.sku}</div>}
                 <div className="text-sm text-gray-600">{formatNaira(it.product.price)}</div>
               </div>
               <div className="flex items-center gap-2">
@@ -128,7 +149,8 @@ export default function Cart() {
       {whatsAppPopupOpen && (
         <WhatsAppPopup
           title={stripeNotSetMessage}
-          description="Contact the seller to place your order."
+          description="Your cart details are ready. Tap Send in WhatsApp to share your order with the seller."
+          message={whatsappOrderMessage}
           onClose={() => setWhatsAppPopupOpen(false)}
         />
       )}

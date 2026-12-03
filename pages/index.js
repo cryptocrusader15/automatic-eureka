@@ -5,58 +5,16 @@ import { formatNaira } from '../lib/formatCurrency'
 
 const flyers = [
   {
-    category: 'Industrial Packaging',
-    title: 'Nylon Cutting Machine',
-    description: 'Built for fast, clean, and reliable cutting and sealing of nylon bags and packaging rolls.',
-    features: ['Precision Cutting', 'Heavy-Duty Rollers', 'High Output'],
-    action: 'Request a Quote',
-    image: '/images/ncmi.jpg',
-    imageAlt: 'Nylon Cutting Machine'
+    title: 'Double-Head Piston Filling Machine',
+    image: '/images/Double-Head-Piston-Filling-Machine-Banner.png'
   },
   {
-    category: 'Liquid & Paste Filling',
-    title: 'Double Head Piston Liquid Filling Machine',
-    description: 'Twin-nozzle pneumatic piston filler engineered for fast, accurate, and drip-free liquid filling.',
-    features: ['Dual Filling Heads', 'Stainless Steel Hopper', 'Adjustable Volume'],
-    action: 'Order Now',
-    image: '/images/dhplfmi.webp',
-    imageAlt: 'Double Head Piston Liquid Filling Machine'
-  },
-  {
-    category: 'Automated Packaging',
-    title: 'Powder Packaging Machine',
-    description: 'Automatic form, fill, and seal powder packing for spices, flour, milk powder, and detergents.',
-    features: ['Digital Control Panel', 'Accurate Dosing', 'Stainless Steel Body'],
-    action: 'Get Pricing',
-    image: '/images/ppmi.jpg',
-    imageAlt: 'Powder Packaging Machine'
-  },
-  {
-    category: 'Waste & Recycling',
-    title: '40-Ton Baling Machine',
-    description: 'Heavy-duty hydraulic compactor for compressing nylon, plastics, cartons, and scrap into tight bales.',
-    features: ['40-Ton Force', 'Twin Hydraulic Cylinders', 'Heavy Steel Frame'],
-    action: 'Inquire Today',
-    image: '/images/40tbmi.jpg',
-    imageAlt: '40-Ton Baling Machine'
-  },
-  {
-    category: 'Inline Batch Coding',
     title: 'Automatic Laser Coding Machine',
-    description: 'Permanent, ink-free laser marking for expiry dates, batch numbers, and barcodes on moving lines.',
-    features: ['Conveyor Included', 'Zero Ink Needed', 'Built-In Monitor'],
-    action: 'Book a Demo',
-    image: '/images/alcmi.jpg',
-    imageAlt: 'Automatic Laser Coding Machine'
+    image: '/images/Automatic-Laser-Coding-Machine-Banner.png'
   },
   {
-    category: 'Portable Coding',
-    title: 'Handheld Mini Printer',
-    description: 'Compact touchscreen inkjet printer for printing dates, QR codes, and text on cartons, bottles, and bags.',
-    features: ['Touchscreen Display', 'Portable & Cordless', 'Multi-Surface Ink'],
-    action: 'Shop Now',
-    image: '/images/hhpi.jpg',
-    imageAlt: 'Handheld Mini Printer'
+    title: '40-Ton Baling Machine',
+    image: '/images/40-Ton-Baling-Machine-Efficiency-Banner.png'
   }
 ]
 
@@ -107,6 +65,64 @@ export default function Home() {
   const [activeBusiness, setActiveBusiness] = useState(null)
 
   useEffect(() => {
+    window.Tawk_API = window.Tawk_API || {}
+    window.Tawk_LoadStart = new Date()
+
+    if (!document.getElementById('tawk-widget-script')) {
+      const tawkScript = document.createElement('script')
+      tawkScript.id = 'tawk-widget-script'
+      tawkScript.async = true
+      tawkScript.src = 'https://embed.tawk.to/69d292ea1772311c3585e4f9/1jlf8rpgk'
+      tawkScript.charset = 'UTF-8'
+      tawkScript.setAttribute('crossorigin', '*')
+      tawkScript.onerror = () => console.error('Failed to load Tawk.to chat')
+      document.head.appendChild(tawkScript)
+    }
+
+    if (!document.getElementById('wati-widget-script')) {
+      const watiScript = document.createElement('script')
+      watiScript.id = 'wati-widget-script'
+      watiScript.type = 'text/javascript'
+      watiScript.async = true
+      watiScript.src = 'https://wati-integration-prod-service.clare.ai/v2/watiWidget.js?71144'
+      watiScript.onload = () => {
+        if (typeof window.CreateWhatsappChatWidget !== 'function') {
+          console.error('WATI WhatsApp widget did not initialize')
+          return
+        }
+
+        window.CreateWhatsappChatWidget({
+          enabled: true,
+          chatButtonSetting: {
+            backgroundColor: '#00e785',
+            ctaText: 'message us on whatsapp',
+            borderRadius: '25',
+            marginLeft: '0',
+            marginRight: '40',
+            marginBottom: '150',
+            ctaIconWATI: false,
+            position: 'right'
+          },
+          brandSetting: {
+            brandName: 'Wati',
+            brandSubTitle: 'undefined',
+            brandImg: 'https://www.wati.io/wp-content/uploads/2023/04/Wati-logo.svg',
+            welcomeText: 'Hi there!\nHow can I help you?',
+            messageText: 'Hello, %0A I have a question about {{page_link}}',
+            backgroundColor: '#00e785',
+            ctaText: 'Chat with us',
+            borderRadius: '25',
+            autoShow: false,
+            phoneNumber: '2349066049119'
+          }
+        })
+      }
+      watiScript.onerror = () => console.error('Failed to load WATI WhatsApp widget')
+      document.head.appendChild(watiScript)
+    }
+  }, [])
+
+  useEffect(() => {
     fetch('/api/products')
       .then((res) => res.json())
       .then((data) => {
@@ -155,10 +171,10 @@ export default function Home() {
         className="relative min-h-screen"
       >
         <div className="min-h-screen pt-[5px]">
-          <div className="mx-[10px] grid grid-cols-1 gap-[5px] lg:h-[46.2vh] lg:min-h-[308px] lg:max-h-[528px] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)]">
+          <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-[5px] px-4 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
             <section
               aria-label="Promotional flyers"
-              className="home-flyer-slider relative h-[46.2vh] min-h-[308px] max-h-[528px] w-full overflow-hidden rounded-lg border border-amber-400 bg-slate-950 lg:h-full lg:max-h-none lg:min-h-0"
+              className="home-flyer-slider relative aspect-[80/27] w-full overflow-hidden rounded-lg border border-amber-400 bg-slate-950"
             >
               {flyers.map((flyer, index) => (
                 <article
@@ -168,30 +184,14 @@ export default function Home() {
                     index === activeFlyer ? 'opacity-100' : 'pointer-events-none opacity-0'
                   }`}
                 >
-                  <div className="home-flyer-slide-content">
-                    <span className="home-flyer-tag">{flyer.category}</span>
-                    <h2>{flyer.title}</h2>
-                    <p>{flyer.description}</p>
-                    <div className="home-flyer-features">
-                      {flyer.features.map((feature) => <span key={feature}>{feature}</span>)}
-                    </div>
-                    <div className="home-flyer-cta-row">
-                      <Link href="/contact" tabIndex={index === activeFlyer ? 0 : -1} className="home-flyer-cta">
-                        {flyer.action}
-                      </Link>
-                      <span className="home-flyer-contact-note">Contact us for details</span>
-                    </div>
-                  </div>
-                  <div className="home-flyer-slide-image">
-                    <img src={flyer.image} alt={flyer.imageAlt} />
-                  </div>
+                  <img className="home-flyer-banner" src={flyer.image} alt={flyer.title} />
                 </article>
               ))}
               <button
                 type="button"
                 onClick={showPreviousFlyer}
                 aria-label="Previous flyer"
-                className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:left-6"
+                className="home-flyer-control absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:left-6"
               >
                 ‹
               </button>
@@ -199,7 +199,7 @@ export default function Home() {
                 type="button"
                 onClick={showNextFlyer}
                 aria-label="Next flyer"
-                className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:right-6"
+                className="home-flyer-control absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 sm:right-6"
               >
                 ›
               </button>
@@ -218,14 +218,14 @@ export default function Home() {
                 ))}
               </div>
             </section>
-            <aside aria-label="Promotional GIFs" className="home-gif-section grid w-full grid-cols-3 gap-[4px] overflow-hidden rounded-lg border border-amber-400 bg-slate-950 lg:h-full lg:min-h-0 lg:grid-cols-2 lg:grid-rows-2">
-              <div className="aspect-square overflow-hidden lg:col-span-2 lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+            <aside aria-label="Promotional GIFs" className="home-gif-section aspect-[80/27] grid w-full grid-cols-3 gap-[4px] overflow-hidden rounded-lg border border-amber-400 bg-slate-950 lg:aspect-[80/63] lg:min-h-0 lg:grid-cols-2 lg:grid-rows-2 lg:self-start">
+              <div className="aspect-square overflow-hidden rounded-md lg:col-span-2 lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
                 <img src="/images/gif1.gif" alt="Promotional animation 1" className="h-full w-full object-cover" />
               </div>
-              <div className="aspect-square overflow-hidden lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+              <div className="aspect-square overflow-hidden rounded-md lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
                 <img src="/images/gif2.gif" alt="Promotional animation 2" className="h-full w-full object-cover" />
               </div>
-              <div className="aspect-square overflow-hidden lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
+              <div className="aspect-square overflow-hidden rounded-md lg:aspect-auto lg:flex lg:min-h-0 lg:items-center lg:justify-center">
                 <img src="/images/gif3.gif" alt="Promotional animation 3" className="h-full w-full object-cover" />
               </div>
             </aside>
@@ -326,7 +326,7 @@ export default function Home() {
       </main>
       {activeBusiness && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="site-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) setActiveBusiness(null)
           }}

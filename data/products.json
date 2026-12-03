@@ -2,12 +2,16 @@
   {
     "id": "1",
     "title": "Hand-held Mini Printer",
-    "price": 450,
+    "price": 450000,
     "image": "/images/hhpi.jpg",
     "images": [
       "/images/hhpi.jpg",
       "/images/hhpii.jpg",
-      "/images/hhpiii.jpg"
+      "/images/hhpiii.jpg",
+      "/images/hhpiv.jpg",
+      "/images/hhpv.jpg",
+      "/images/hhpvi.jpg",
+      "/images/hhpvii.jpg"
     ],
     "sku": "MPR-01",
     "category": "Printers",
@@ -17,11 +21,13 @@
   {
     "id": "2",
     "title": "Automatic Laser Coding Machine",
-    "price": 7800,
+    "price": 6800000,
     "image": "/images/alcmi.jpg",
     "images": [
       "/images/alcmi.jpg",
-      "/images/alcmii.jpg"
+      "/images/alcmii.jpg",
+      "/images/alcmiii.jpg",
+      "/images/alcmiv.jpg"
     ],
     "sku": "LCM-02",
     "category": "Coding Machines",
@@ -31,13 +37,15 @@
   {
     "id": "3",
     "title": "40 Ton Bailing Machine",
-    "price": 16800,
+    "price": 6500000,
     "image": "/images/40tbmi.jpg",
     "images": [
       "/images/40tbmi.jpg",
       "/images/40tbmii.webp",
       "/images/40tbmiii.jpg",
-      "/images/40tbmiv.jpg"
+      "/images/40tbmiv.jpg",
+      "/images/40tbmv.jpg",
+      "/images/40tbmvi.jpg"
     ],
     "sku": "BM-40T",
     "category": "Bailing Machines",
@@ -47,12 +55,13 @@
   {
     "id": "4",
     "title": "Powder Packaging Machine",
-    "price": 13200,
+    "price": 2500000,
     "image": "/images/ppmi.jpg",
     "images": [
       "/images/ppmi.jpg",
       "/images/ppmii.jpg",
-      "/images/ppmiii.jpg"
+      "/images/ppmiii.jpg",
+      "/images/ppmiv.jpg"
     ],
     "sku": "PPM-04",
     "category": "Packaging Machines",
@@ -62,12 +71,14 @@
   {
     "id": "5",
     "title": "Double-head Piston Liquid Filling Machine",
-    "price": 15400,
-    "image": "/images/dhplfmi.webp",
+    "price": 950000,
+    "image": "/images/dhplfmi.jpg",
     "images": [
-      "/images/dhplfmi.webp",
-      "/images/dhplfmii.webp",
-      "/images/dhplfmiii.webp"
+      "/images/dhplfmi.jpg",
+      "/images/dhplfmii.jpg",
+      "/images/dhplfmiii.jpg",
+      "/images/dhplfmiv.jpg",
+      "/images/dhplfmv.jpg"
     ],
     "sku": "DPLF-05",
     "category": "Filling Machines",
@@ -77,12 +88,13 @@
   {
     "id": "6",
     "title": "Nylon Cutting Machine",
-    "price": 9200,
-    "image": "/images/ncmi.jpg",
+    "price": 4000000,
+    "image": "/images/ncmiv.jpg",
     "images": [
       "/images/ncmi.jpg",
       "/images/ncmii.jpg",
-      "/images/ncmiii.jpg"
+      "/images/ncmiii.jpg",
+      "/images/ncmiv.jpg"
     ],
     "sku": "NCM-06",
     "category": "Cutting Machines",
@@ -92,10 +104,11 @@
   {
     "id": "7",
     "title": "Grinding Machine",
-    "price": 10400,
+    "price": 7500000,
     "image": "/images/grinding-machine.jpg",
     "images": [
-      "/images/grinding-machine.jpg"
+      "/images/grinding-machine.jpg",
+      "/images/grinding-machine2.jpg"
     ],
     "sku": "GM-07",
     "category": "Grinding Machines",
@@ -105,10 +118,12 @@
   {
     "id": "8",
     "title": "Shrink Wrapping Machine",
-    "price": 10400,
-    "image": "/images/shrink-wrapping-machine.jpg",
+    "price": 6000000,
+    "image": "/images/srpiii.jpg",
     "images": [
-      "/images/shrink-wrapping-machine.jpg"
+      "/images/srpi.jpg",
+      "/images/srpii.jpg",
+      "/images/srpiii.jpg"
     ],
     "sku": "SWM-08",
     "category": "Wrapping Machines",
