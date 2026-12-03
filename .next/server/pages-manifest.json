@@ -1,0 +1,20 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/api/checkout": "pages/api/checkout.js",
+  "/api/products": "pages/api/products.js",
+  "/admin": "pages/admin.html",
+  "/about": "pages/about.html",
+  "/api/uploads/[filename]": "pages/api/uploads/[filename].js",
+  "/cart": "pages/cart.html",
+  "/contact": "pages/contact.html",
+  "/checkout-success": "pages/checkout-success.html",
+  "/": "pages/index.html",
+  "/login": "pages/login.html",
+  "/products/[id]": "pages/products/[id].html",
+  "/products": "pages/products.html",
+  "/api/upload": "pages/api/upload.js",
+  "/sitemap.xml": "pages/sitemap.xml.js",
+  "/_document": "pages/_document.js",
+  "/404": "pages/404.html"
+}

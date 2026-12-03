@@ -23,7 +23,7 @@ Render with PostgreSQL
 2. Set `DATABASE_URL` on the Web Service to the database's Internal Database URL. Keep the service and database in the same region.
 3. Add a persistent disk to the Web Service, using a mount path such as `/var/data`, if your Render plan supports it.
 4. Set `UPLOADS_DIR` to a directory on that disk, such as `/var/data/uploads`.
-5. Deploy the service. On its first product API request, the app creates its tables and imports the current `data/products.json` catalog once. Later product changes are stored in PostgreSQL and survive redeploys. New uploaded images are served through `/api/uploads/...` from `UPLOADS_DIR`.
+5. Deploy the service. The app creates its tables and imports `data/products.json` on its first product API request. When that file changes in a later deployment, matching catalog products are updated and new products are added. Existing featured choices and admin-added products are retained, and products deleted in the admin remain deleted. Keep the JSON catalog as the source for catalog product details such as prices; those fields are synchronized on deploy. Product changes made only in the database remain persistent unless the matching source entry changes in a later deployment. New uploaded images are served through `/api/uploads/...` from `UPLOADS_DIR`.
 
 Do not commit the database URL. For local development, leave `DATABASE_URL` unset to use the JSON file, or set it to a development database to test PostgreSQL locally. Leave `UPLOADS_DIR` unset locally to save uploads in `public/images`.
 
@@ -40,7 +40,7 @@ docker run -p 3000:3000 -e STRIPE_SECRET_KEY=sk_test_xxx -e NEXT_PUBLIC_SITE_URL
 
 CI / GitHub Container Registry
 
-- A sample GitHub Actions workflow is included at `.github/workflows/docker-publish.yml` that will build and push an image to `ghcr.io/<owner>/<repo>:latest` when you push to `main`.
+- A sample GitHub Actions workflow is included at `.github/workflows/docker-publish.yml` that builds and pushes an image to `ghcr.io/<owner>/<repo>:latest` when you push to `main`. It requests `packages: write`; repository or organization policy must also allow `GITHUB_TOKEN` to create and publish packages. If package creation is restricted, use Render's GitHub repository build instead of the GHCR image workflow, or ask the organization owner to allow package creation.
 
 Notes
 
